@@ -1,0 +1,41 @@
+env:
+  num_train_envs: 2
+  num_eval_envs: 1
+  num_eval_episodes: 2
+  vector_env_type: dummy
+
+algo:
+  lr: 0.0003
+  gamma: 0.99
+  n_step: 3
+  target_update_freq: 50
+  eps_train: 0.10
+  eps_test: 0.00
+  eps_decay_steps: 100
+  is_double: true
+
+training:
+  total_timesteps: 200
+  max_epoch: 1
+  step_per_epoch: 40
+  step_per_collect: 10
+  batch_size: 16
+  buffer_size: 256
+  update_per_step: 1.0
+  seed: 42
+
+model:
+  hidden_sizes: [64, 64]
+
+env_config:
+  cnw_session: ""
+  cnw_bbox_dir: ""
+  time_budget: 10.0
+  hit_weight_bonus: 0.5
+  miss_penalty_coeff: 1.5
+  miss_weight_bonus: 0.5
+  lambda_backlog: 1.0
+  # 合成分布三类占比(仅 cnw_session 为空时生效),须与上游 EnvConfig 默认一致
+  sparse_ratio: 0.5
+  cluster_ratio: 0.4
+  band_ratio: 0.1

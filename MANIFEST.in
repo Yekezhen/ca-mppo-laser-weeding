@@ -1,0 +1,2 @@
+include laserenv/cnw_data/*.txt
+include laserenv/cnw_data/LICENCE

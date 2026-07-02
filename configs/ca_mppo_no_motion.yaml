@@ -1,0 +1,55 @@
+env:
+  num_train_envs: 8
+  num_eval_envs: 4
+  num_eval_episodes: 100
+  vector_env_type: dummy
+
+algo:
+  lr: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  eps_clip: 0.2
+  vf_coef: 0.5
+  ent_coef: 0.01
+  max_grad_norm: 0.5
+  adv_norm: true
+  value_clip: false
+  recompute_adv: false
+  max_batchsize: 256
+  deterministic_eval: true
+
+training:
+  total_timesteps: 1000000
+  max_epoch: 100
+  step_per_epoch: 10000
+  step_per_collect: 2048      # 当前按"总环境步数"使用;后续和上游 SB3 n_steps*n_envs 对齐时再核查 Tianshou 0.5.1 语义
+  repeat_per_collect: 10
+  batch_size: 64
+  buffer_size: 20480
+  seed: 42
+
+model:
+  agent_dim: 7
+  weed_dim: 7
+  n_max: 16
+  motion_dim: 1
+  task_dim: 17
+  ca_embed_dim: 64
+  ca_n_heads: 4
+  ca_value_hidden: 128
+  mask_empty_logits: true
+  # 方案 B: actor / critic 共享 cross-attention backbone(默认 true,与上游 CA-MPPO 一致)
+  share_backbone: true
+
+env_config:
+  cnw_session: ""
+  cnw_bbox_dir: ""
+  time_budget: 50.0
+  hit_weight_bonus: 0.5
+  miss_penalty_coeff: 1.5
+  miss_weight_bonus: 0.5
+  lambda_backlog: 1.0
+  # 合成分布三类占比(仅 cnw_session 为空时生效),须与上游 EnvConfig 默认一致
+  sparse_ratio: 0.5
+  cluster_ratio: 0.4
+  band_ratio: 0.1

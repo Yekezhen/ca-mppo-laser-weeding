@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "laser_baselines_tianshou"
+version = "0.1.0"
+description = "Tianshou baselines (DQN / A2C / PPO / CA-MPPO) for the laser weeding environment"
+requires-python = ">=3.9"
+dependencies = [
+  "tianshou==0.5.1",
+  "torch>=2.0.0",
+  "gymnasium>=0.28.0",
+  "numpy>=1.24.0",
+  "pyyaml>=6.0",
+  "tensorboard>=2.12.0",
+  "matplotlib>=3.7.0",
+]
+
+[tool.setuptools]
+py-modules = ["utils"]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["envs*", "networks*", "algos*", "eval*", "laserenv*"]
+
+[tool.setuptools.package-data]
+laserenv = ["cnw_data/*.txt", "cnw_data/LICENCE"]

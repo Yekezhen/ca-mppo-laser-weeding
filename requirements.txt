@@ -1,0 +1,14 @@
+# Runtime dependencies. For GPU training, install the CUDA-enabled PyTorch
+# build that matches your machine before installing the rest of this file.
+
+tianshou==0.5.1
+torch>=2.0.0
+gymnasium>=0.28.0
+numpy>=1.24.0
+pyyaml>=6.0
+tensorboard>=2.12.0
+matplotlib>=3.7.0
+pytest>=8.0.0
+
+# TensorBoard still imports pkg_resources.
+setuptools<81

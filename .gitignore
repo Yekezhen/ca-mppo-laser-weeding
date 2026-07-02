@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Test / cache
+.pytest_cache/
+.pytest_tmp/
+.test_outputs/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tmp/
+tmp/
+
+# Experiment artifacts
+checkpoints/
+checkpoin/
+checkpoints_smoke/
+baseline_results/
+results/
+logs/
+output/
+runs/
+tb/
+wandb/
+figures/
+
+# Local tooling and private working files
+.agents/
+.appdata/
+.claude/
+.miktex/
+.miktex_run*/
+*.log
+*.aux
+*.out
+*.bbl
+*.blg
+
+# Manuscript and private working material
+Thesis/
+AI_Communications_SAGE/
+CA_MPPO_JOINT_LASER*/
+CLAUDE.md
+implementation_plan.md
+*_review*.md
+*_narrative*.md
+*_plan.md
+tmp_*.txt
+_tmp_*.txt
+_letpub*
+_pdf_check*/
